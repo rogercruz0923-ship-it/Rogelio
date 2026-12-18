@@ -60,7 +60,6 @@ const messages = [
 heartBtn.addEventListener('click', () => {
   if (progress >= 100) return;
 
-  startMusic();
   boom(Math.min(progress + step, 100) / 100);
   progress = Math.min(progress + step, 100);
 
@@ -77,6 +76,8 @@ heartBtn.addEventListener('click', () => {
   if (progress === 100) {
     statusMessage.textContent = '¡Sorpresa desbloqueada! 🎉';
     launchConfetti();
+    drumRoll();
+    setTimeout(startMusic, 1300); // la canción entra después del redoble
     setTimeout(() => {
       introScreen.classList.add('hidden');
       mainContent.classList.add('visible');
@@ -94,20 +95,65 @@ sealBtn.addEventListener('click', () => {
 // La intensidad crece con el progreso (0..1).
 let audioCtx = null;
 
+function getAudio() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// Bombo: seno grave con caída rápida de tono + un golpe corto de ruido
+function kick(when, power) {
+  const ctx = getAudio();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(170, when);
+  osc.frequency.exponentialRampToValueAtTime(42, when + 0.22);
+  gain.gain.setValueAtTime(0.9 * power, when);
+  gain.gain.exponentialRampToValueAtTime(0.001, when + 0.5);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(when);
+  osc.stop(when + 0.5);
+  noiseHit(when, 0.04, 0.25 * power, 1200);
+}
+
+// Caja / redoble: ruido filtrado
+function noiseHit(when, dur, vol, freq) {
+  const ctx = getAudio();
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = freq;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(vol, when);
+  gain.gain.exponentialRampToValueAtTime(0.001, when + dur);
+  src.connect(filter).connect(gain).connect(ctx.destination);
+  src.start(when);
+}
+
+// Cada toque: “bom” de bombo; los últimos toques suenan más fuertes y con doble golpe
 function boomSound(intensity) {
   try {
-    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    const t = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(160 + intensity * 60, t);
-    osc.frequency.exponentialRampToValueAtTime(40, t + 0.35);
-    gain.gain.setValueAtTime(0.5, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(t);
-    osc.stop(t + 0.4);
+    const t = getAudio().currentTime;
+    kick(t, 0.6 + intensity * 0.4);
+    if (intensity >= 0.6) kick(t + 0.13, 0.5);
+  } catch (e) { /* sin audio: se ignora */ }
+}
+
+// Final: redoble de caja que acelera y cierra con un bombo grande
+function drumRoll() {
+  try {
+    const t = getAudio().currentTime + 0.25;
+    for (let i = 0; i < 14; i++) {
+      noiseHit(t + i * 0.07, 0.06, 0.15 + i * 0.02, 1800);
+    }
+    kick(t + 1.0, 1);
+    noiseHit(t + 1.0, 0.5, 0.35, 600);
   } catch (e) { /* sin audio: se ignora */ }
 }
 
@@ -173,3 +219,32 @@ function launchConfetti() {
     setTimeout(() => confetti.remove(), 4000);
   }
 }
+
+// Corazones flotando de fondo
+const floatSymbols = ['❤️', '💖', '✨', '🌸'];
+setInterval(() => {
+  const el = document.createElement('div');
+  el.className = 'floating-heart';
+  el.textContent = floatSymbols[Math.floor(Math.random() * floatSymbols.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.fontSize = (12 + Math.random() * 18) + 'px';
+  el.style.animationDuration = (7 + Math.random() * 5) + 's';
+  el.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
+  el.style.setProperty('--spin', (Math.random() * 60 - 30) + 'deg');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 12500);
+}, 900);
+
+// Las polaroids y la carta aparecen al hacer scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.polaroid, .letter-box, .footer-card').forEach((el) => {
+  el.classList.add('reveal');
+  revealObserver.observe(el);
+});
