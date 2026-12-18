@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Claribel! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Pantalla 1: toques al corazón -->
+    <section id="intro-screen">
+      <span class="badge">SORPRESA DE CUMPLEAÑOS ✨</span>
+      <h1 class="intro-title">¡Hola, Claribel!</h1>
+      <p class="intro-subtitle" id="status-message">Toca el corazón varias veces para cargar tu sorpresa...</p>
+
+      <button class="heart-btn" id="heart-btn" aria-label="Tocar corazón">❤️</button>
+
+      <div class="progress-wrapper">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+        <div class="progress-text" id="progress-text">0% completado</div>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: tarjeta revelada -->
+    <main id="main-content">
+      <div class="header-card">
+        <h1>¡Feliz Cumpleaños, Claribel! 🎂</h1>
+        <p>Un recorrido por nuestros momentos favoritos</p>
+      </div>
+
+      <section class="polaroid-section">
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.01%20AM.jpeg" alt="Paseo en carro juntos">
+          <div class="polaroid-caption"><span class="polaroid-title">Aventuras en el camino</span><span class="polaroid-date">Foto 1</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.01%20AM%20(3).jpeg" alt="Juntos de noche">
+          <div class="polaroid-caption"><span class="polaroid-title">Cerquita y sonriendo</span><span class="polaroid-date">Foto 2</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.00%20AM.jpeg" alt="Día de piscina">
+          <div class="polaroid-caption"><span class="polaroid-title">Días de sol y piscina</span><span class="polaroid-date">Foto 3</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.01%20AM%20(2).jpeg" alt="Retrato juntos">
+          <div class="polaroid-caption"><span class="polaroid-title">Siempre a mi lado</span><span class="polaroid-date">Foto 4</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.00%20AM%20(2).jpeg" alt="Con camiseta blaugrana">
+          <div class="polaroid-caption"><span class="polaroid-title">Compartiendo colores</span><span class="polaroid-date">Foto 5</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.00%20AM%20(1).jpeg" alt="Vestidos de blanco">
+          <div class="polaroid-caption"><span class="polaroid-title">Noches especiales</span><span class="polaroid-date">Foto 6</span></div>
+        </article>
+
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.02%20AM.jpeg" alt="De la mano bajo las luces">
+          <div class="polaroid-caption"><span class="polaroid-title">Tomados de la mano</span><span class="polaroid-date">Foto 7</span></div>
+        </article>
+      </section>
+
+      <!-- Carta secreta -->
+      <section class="letter-box">
+        <div class="seal-container" id="seal-btn">
+          <div class="wax-seal">💌</div>
+          <p class="seal-hint">Toca el sello para abrir tu carta</p>
+        </div>
+
+        <div class="letter-text" id="letter-content">
+          <h3>Feliz cumpleaños, Claribel...</h3>
+          <p>Hoy celebro tu vida y todo lo que hemos construido juntos. Gracias por cada momento compartido, por tu compañía y por hacer cada etapa más bonita.</p>
+          <p>Que este nuevo año te traiga salud, alegría, sueños cumplidos y muchísimos recuerdos más por escribir.</p>
+          <div class="signature">Con todo mi amor ❤️</div>
+        </div>
+      </section>
+
+      <!-- Foto final: las llaves de la casa -->
+      <section class="polaroid-section last">
+        <article class="polaroid">
+          <img src="WhatsApp%20Image%202026-12-04%20at%208.12.01%20AM%20(1).jpeg" alt="Entrega de las llaves de nuestra casa">
+          <div class="polaroid-caption"><span class="polaroid-title">Las llaves de nuestra casa 🏡🔑</span><span class="polaroid-date">Nuestro hogar</span></div>
+        </article>
+      </section>
+
+      <footer class="footer-card">
+        <p>¡Por muchos años más juntos y por todo lo que viene, Claribel! ✨</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
