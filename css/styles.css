@@ -182,3 +182,9 @@ body.shake .app-container { animation: shakeAnim 0.35s ease; }
   .heart-btn, .wax-seal, .floating-heart { animation: none; }
   .reveal { opacity: 1; translate: none; transition: none; }
 }
+
+/* Sorpresa vencida */
+.expired { min-height: 100vh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.expired-emoji { font-size: 4rem; margin-bottom: 12px; }
+.expired h1 { font-family: 'Caveat', cursive; font-size: 2.2rem; color: var(--primary); margin-bottom: 8px; }
+.expired p { color: var(--text-muted); }
