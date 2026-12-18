@@ -7,6 +7,45 @@ const mainContent = document.getElementById('main-content');
 const sealBtn = document.getElementById('seal-btn');
 const letterContent = document.getElementById('letter-content');
 
+// Música (YouTube IFrame API). Arranca con el primer toque al corazón.
+const VIDEO_ID = '4h0BSep-4xs'; // Melendi - Tu jardín con enanitos (audio)
+const musicBtn = document.getElementById('music-btn');
+let player = null;
+let musicWanted = false;
+let musicPlaying = false;
+
+const ytScript = document.createElement('script');
+ytScript.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(ytScript);
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('yt-player', {
+    width: '200',
+    height: '200',
+    videoId: VIDEO_ID,
+    playerVars: { loop: 1, playlist: VIDEO_ID, playsinline: 1 },
+    events: {
+      onReady: () => { if (musicWanted) player.playVideo(); },
+      onStateChange: (e) => {
+        musicPlaying = e.data === YT.PlayerState.PLAYING;
+        musicBtn.classList.toggle('paused', !musicPlaying);
+      }
+    }
+  });
+};
+
+function startMusic() {
+  if (musicWanted) return;
+  musicWanted = true;
+  musicBtn.hidden = false;
+  if (player && player.playVideo) player.playVideo();
+}
+
+musicBtn.addEventListener('click', () => {
+  if (!player || !player.playVideo) return;
+  if (musicPlaying) player.pauseVideo(); else player.playVideo();
+});
+
 let progress = 0;
 const step = 20;
 
@@ -21,6 +60,7 @@ const messages = [
 heartBtn.addEventListener('click', () => {
   if (progress >= 100) return;
 
+  startMusic();
   progress = Math.min(progress + step, 100);
 
   heartBtn.classList.remove('pulse');
