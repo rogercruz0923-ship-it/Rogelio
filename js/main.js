@@ -60,6 +60,7 @@ const messages = [
 heartBtn.addEventListener('click', () => {
   if (progress >= 100) return;
 
+  startMusic(); // la canción arranca con el primer toque
   boom(Math.min(progress + step, 100) / 100);
   progress = Math.min(progress + step, 100);
 
@@ -77,7 +78,6 @@ heartBtn.addEventListener('click', () => {
     statusMessage.textContent = '¡Sorpresa desbloqueada! 🎉';
     launchConfetti();
     drumRoll();
-    setTimeout(startMusic, 1300); // la canción entra después del redoble
     setTimeout(() => {
       introScreen.classList.add('hidden');
       mainContent.classList.add('visible');
