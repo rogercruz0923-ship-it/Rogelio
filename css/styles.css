@@ -108,6 +108,33 @@ body {
 .footer-card { text-align: center; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
 .footer-card p { font-size: 0.95rem; font-weight: 600; }
 
+/* Boom en cada toque */
+.boom-ring {
+  position: fixed; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  border: 4px solid var(--primary-light); border-radius: 50%;
+  z-index: 998; pointer-events: none; animation: ringOut 0.7s ease-out forwards;
+}
+@keyframes ringOut { to { transform: scale(14); opacity: 0; border-width: 1px; } }
+
+.boom-particle {
+  position: fixed; z-index: 999; pointer-events: none; line-height: 1;
+  animation: burst 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0) rotate(0) scale(0.4); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 40px)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+
+body.shake .app-container { animation: shakeAnim 0.35s ease; }
+@keyframes shakeAnim {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 3px); }
+  40% { transform: translate(6px, -3px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+
 /* Música */
 .yt-hidden { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: -10px; bottom: 0; }
 .music-btn {
